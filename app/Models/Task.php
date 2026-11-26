@@ -63,7 +63,7 @@ class Task extends Model
             return null;
         }
 
-        return Storage::url($this->image);
+        return Storage::disk('public')->url($this->image);
     }
 
     /**
