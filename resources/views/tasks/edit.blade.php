@@ -21,14 +21,16 @@
             <div class="bg-white rounded-lg shadow p-6 mb-6">
                 <h2 class="text-lg font-bold text-gray-800 mb-4">現在の画像</h2>
                 <img src="{{ $task->getImageUrl() }}" alt="現在の画像" class="w-48 h-48 object-cover rounded mb-4">
-                <form method="POST" action="{{ route('tasks.delete-image', $task) }}"
-                    onsubmit="return confirm('画像を削除しますか？')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">
-                        画像を削除
-                    </button>
-                </form>
+                @can('deleteImage', $task)
+                    <form method="POST" action="{{ route('tasks.delete-image', $task) }}"
+                        onsubmit="return confirm('画像を削除しますか？')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">
+                            画像を削除
+                        </button>
+                    </form>
+                @endcan
             </div>
         @endif
 

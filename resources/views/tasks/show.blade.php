@@ -61,24 +61,23 @@
 
             {{-- アクションボタン --}}
             <div class="flex gap-4 mt-8">
-                @if ($task->user_id == auth()->id() && !$task->isCompleted())
+                @can('complete', $task)
                     <form method="POST" action="{{ route('tasks.complete', $task) }}">
                         @csrf
-                        <button type="submit"
-                            class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">
+                        <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition">
                             ✓ 完了にする
                         </button>
                     </form>
-                @endif
+                @endcan
 
-                @if ($task->user_id == auth()->id())
+                @can('update', $task)
                     <a href="{{ route('tasks.edit', $task) }}"
                         class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
                         編集
                     </a>
-                @endif
+                @endcan
 
-                @if ($task->user_id == auth()->id() || auth()->user()->isAdmin())
+                @can('delete', $task)
                     <form method="POST" action="{{ route('tasks.destroy', $task) }}" class="inline"
                         onsubmit="return confirm('本当に削除しますか？')">
                         @csrf
@@ -87,7 +86,7 @@
                             削除
                         </button>
                     </form>
-                @endif
+                @endcan
 
                 <a href="{{ route('tasks.index') }}"
                     class="bg-gray-300 text-gray-700 px-6 py-2 rounded hover:bg-gray-400 transition">

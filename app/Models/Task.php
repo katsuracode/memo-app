@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Task extends Model
 {
+    use HasFactory;
+
     protected $casts = [
         'due_date' => 'date',
         'completed_at' => 'datetime',

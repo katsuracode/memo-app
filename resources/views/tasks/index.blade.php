@@ -97,22 +97,24 @@
 
                     {{-- アクション --}}
                     <div class="flex gap-2 mt-4">
-                        @if ($task->user_id == auth()->id() && !$task->isCompleted())
-                            <form method="POST" action="{{ route('tasks.complete', $task) }}">
-                                @csrf
-                                <button type="submit" class="text-green-600 hover:text-green-800 text-sm">
-                                    ✓ 完了にする
-                                </button>
-                            </form>
-                        @endif
+                        @can('complete', $task)
+                            @if (!$task->isCompleted())
+                                <form method="POST" action="{{ route('tasks.complete', $task) }}">
+                                    @csrf
+                                    <button type="submit" class="text-green-600 hover:text-green-800 text-sm">
+                                        ✓ 完了にする
+                                    </button>
+                                </form>
+                            @endif
+                        @endcan
 
-                        @if ($task->user_id == auth()->id())
+                        @can('update', $task)
                             <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:text-blue-800 text-sm">
                                 編集
                             </a>
-                        @endif
+                        @endcan
 
-                        @if ($task->user_id == auth()->id() || auth()->user()->isAdmin())
+                        @can('delete', $task)
                             <form method="POST" action="{{ route('tasks.destroy', $task) }}" class="inline"
                                 onsubmit="return confirm('本当に削除しますか？')">
                                 @csrf
@@ -121,7 +123,7 @@
                                     削除
                                 </button>
                             </form>
-                        @endif
+                        @endcan
                     </div>
                 </div>
             @endforeach
