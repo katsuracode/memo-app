@@ -26,23 +26,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 Route::middleware('auth')->group(function () {
-    // タスク一覧をトップページに
-    Route::get('/', [TaskController::class, 'index'])->name('tasks.index');
-
-    // タスクのリソースルート
+    Route::redirect('/', '/tasks'); // トップはリダイレクトに
     Route::resource('tasks', TaskController::class);
-
-    // タスク完了
-    Route::post('/tasks/{task}/complete', [TaskController::class, 'complete'])
-        ->name('tasks.complete');
-});
-
-Route::middleware('auth')->group(function () {
-    // タスク完了
-    Route::post('/tasks/{task}/complete', [TaskController::class, 'complete'])
-        ->name('tasks.complete');
-
-    // 画像削除
-    Route::delete('/tasks/{task}/delete-image', [TaskController::class, 'deleteImage'])
-        ->name('tasks.delete-image');
+    Route::post('/tasks/{task}/complete', [TaskController::class, 'complete'])->name('tasks.complete');
+    Route::delete('/tasks/{task}/delete-image', [TaskController::class, 'deleteImage'])->name('tasks.delete-image');
 });
