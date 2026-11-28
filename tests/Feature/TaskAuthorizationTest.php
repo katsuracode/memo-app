@@ -16,6 +16,7 @@ class TaskAuthorizationTest extends TestCase
         $owner = User::factory()->create();
         $task = Task::factory()->for($owner)->create();
 
+        /** @var User $owner */
         $this->actingAs($owner)->get(route('tasks.show', $task))->assertOk();
         $this->actingAs($owner)->get(route('tasks.edit', $task))->assertOk();
         $this->actingAs($owner)->post(route('tasks.complete', $task))->assertRedirect();
@@ -27,6 +28,7 @@ class TaskAuthorizationTest extends TestCase
         $other = User::factory()->create();
         $task = Task::factory()->for($owner)->create();
 
+        /** @var User $other */
         $this->actingAs($other)->get(route('tasks.show', $task))->assertForbidden();
         $this->actingAs($other)->get(route('tasks.edit', $task))->assertForbidden();
         $this->actingAs($other)->delete(route('tasks.destroy', $task))->assertForbidden();
