@@ -43,7 +43,7 @@ class Task extends Model
             return false;
         }
 
-        return $this->due_date->isPast();
+        return $this->due_date->lt(today());
     }
 
     /**
